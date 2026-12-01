@@ -65,6 +65,7 @@
     <div class="terms">
       <article class="term"><h3>Route</h3><p>A rule mapping a destination prefix to an action such as local delivery, an outgoing interface, a next hop, unreachable, or a different routing table.</p></article>
       <article class="term"><h3>Longest-prefix match</h3><p>The most specific matching route normally wins. A <code>/24</code> route beats a <code>/0</code> default for an address inside that /24.</p></article>
+      <article class="term" id="tailscale-subnet-router"><h3>Tailscale subnet router</h3><p>A Tailscale device that advertises a prefix it can reach and forwards packets to that network. The destination devices can use their existing LAN addresses. <a href="https://tailscale.com/docs/features/subnet-routers">Tailscale subnet routers</a></p></article>
       <article class="term"><h3>Default route</h3><p>The least-specific route, IPv4 <code>0.0.0.0/0</code> or IPv6 <code>::/0</code>, used when no more-specific route matches.</p></article>
       <article class="term"><h3>Next hop / gateway</h3><p>The router on the current link that should receive the frame for a destination not directly reachable on that link.</p></article>
       <article class="term"><h3>Forwarding</h3><p>Routing a packet received on one interface out another. A host must enable forwarding and pass firewall policy before it acts as a router.</p></article>

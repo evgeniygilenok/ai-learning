@@ -143,3 +143,7 @@ Pin any chosen tool/package and suite commit, run it only against authorized syn
 - Mark provider-specific lesson examples with a reviewed date; preserve vendor-neutral contracts in prose.
 - Search the repository for `legacy`, `deprecated`, old eval URLs, old OWASP URLs, and deleted-plan references.
 - Record the review date here and in the footer of each reference companion.
+
+## AI observability and evals
+
+- Trace structure, data minimization, sampling, offline experiments, and service objectives are covered in the [course field guide](tracks/ai-observability-and-evals/reference.html#sources).

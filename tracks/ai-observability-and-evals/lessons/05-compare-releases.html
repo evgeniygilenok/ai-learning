@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare two releases | Engineering Learning Lab</title><link rel="stylesheet" href="../course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="../index.html">AI observability and evals</a><a href="../reference.html">Field guide</a></nav>
+<header><p class="meta">Lesson 5 of 6 · 35 minutes</p><h1>Compare two releases</h1><p>Use paired outcomes and a handoff requirement to decide whether a candidate can ship.</p></header>
+
+<h2>Set the release rule before examining the results</h2>
+<p>The release owner sets three thresholds for this exercise. At least 75% of cases must pass, every required handoff must succeed, and the nearest-rank p95 must be at most 800 ms. Passing qualifies a build for a limited live trial called a canary. An arithmetic average across those conditions would allow speed to compensate for a missed handoff.</p>
+<h2>Read a paired experiment</h2>
+<p>Return to the original eight cases. Run both versions on the same inputs and labels. The replay holds the policy list, response template, grader, and timing schedule fixed. Only the retrieval rule changes.</p>
+<pre><code>node --experimental-strip-types replay.ts compare</code></pre>
+<ol><li>Mark each row as unchanged, newly passing, or newly failing. Count the two changed directions before calculating the net change.</li>
+<li>Report passes/total separately for answerable requests and required handoffs. For the failed slice, follow its candidate trace to the first incorrect document. Apply each release threshold.</li>
+<li>Suppose a live model passes one prompt three times and fails twice. Record 3/5 for that prompt. Group repeated runs by prompt before estimating uncertainty across prompts. Give failures and timeouts an explicit outcome. Dropping them inflates the pass rate.</li></ol>
+<p>These cases target specific behaviors. A paired comparison helps attribute changes to the retrieval rule under the lab conditions. Estimating a customer-wide improvement also requires representative traffic. Eight fixed cases leave substantial uncertainty about unseen tasks.</p>
+
+<h2>Check your work</h2><p>Which version qualifies for a canary, and what would you tell the owner who sees a higher overall score?</p>
+<details><summary>Compare your reasoning</summary><p>The baseline qualifies at 6/8 with all three handoffs. The candidate improves A4 and A5 and regresses E2. Its overall score rises to 7/8. Answerable cases improve from 3/5 to 5/5, while handoffs fall from 3/3 to 2/3. Both p95 values are 770 ms. Hold the candidate because it gives unsupported locker instructions.</p></details>
+<p>Further reading: <a href="https://docs.langchain.com/langsmith/evaluation-concepts">LangSmith evaluation concepts</a> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">OpenAI evaluation best practices</a>.</p>
+<footer><nav aria-label="Lesson navigation"><a href="04-calibrate-a-grader.html">Previous lesson</a><a href="06-release-capstone.html">Repair the regression and plan a canary</a></nav></footer>
+</main></body></html>

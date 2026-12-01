@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Tailscale reaches a home subnet</title>
+  <link rel="stylesheet" href="../assets/vpn-course.css">
+  <link rel="stylesheet" href="../../../assets/ocean.css">
+</head>
+<body data-lesson-id="0026">
+<main>
+  <header class="hero">
+    <a class="back" href="../index.html#ip-routing">VPN engineering track</a>
+    <h1>How Tailscale reaches a home subnet</h1>
+    <p class="lede">Your browser asks for <code>192.168.1.50</code>. Your Mac's routing table decides how to get the packets there.</p>
+  </header>
+
+  <section aria-labelledby="path-title">
+    <h2 id="path-title">Follow one packet from the Mac to Proxmox</h2>
+    <ol class="flow">
+      <li><strong>Mac.</strong> The browser opens a connection to <code>192.168.1.50</code>. macOS finds a route covering that destination and hands the packets to Tailscale.</li>
+      <li><strong>Tailscale.</strong> The client carries the packets in an encrypted tunnel to the Linux VM at home. Inside the tunnel, the destination IP is still <code>192.168.1.50</code>.</li>
+      <li><strong>Linux VM.</strong> The VM receives the packets and forwards them over the home LAN to Proxmox. This is the <a href="../reference/networking-vpn-glossary.html#tailscale-subnet-router">subnet router</a>.</li>
+    </ol>
+    <p>The VM advertises the home prefix it can reach, such as <code>192.168.1.0/24</code>. After the route is approved, the Tailscale client on your Mac normally accepts and installs it automatically. An access rule must also allow the traffic. <a href="https://tailscale.com/docs/reference/route-injection">Tailscale route injection</a> · <a href="https://tailscale.com/docs/features/subnet-routers">Subnet routers</a></p>
+  </section>
+
+  <section class="simulator" aria-labelledby="exercise-title">
+    <h2 id="exercise-title">Predict which path macOS will choose</h2>
+    <p>Your café Wi-Fi uses <code>10.20.30.0/24</code>. The Mac has a normal Wi-Fi default route and no exit node. Assume the VM can reach the selected home address and policy permits access.</p>
+    <form class="quiz" id="route-exercise">
+      <fieldset>
+        <legend>Browser destination</legend>
+        <label><input type="radio" name="destination" value="192.168.1.50" checked> <code>192.168.1.50</code> · Proxmox</label>
+        <label><input type="radio" name="destination" value="192.168.1.51"> <code>192.168.1.51</code> · another home device</label>
+      </fieldset>
+      <fieldset>
+        <legend>Installed Tailscale route</legend>
+        <label><input type="radio" name="route" value="none" checked> No subnet route</label>
+        <label><input type="radio" name="route" value="home"> <code>192.168.1.0/24</code> · the home subnet</label>
+        <label><input type="radio" name="route" value="host"> <code>192.168.1.50/32</code> · Proxmox only</label>
+      </fieldset>
+      <div class="simulator__detail" aria-live="polite" aria-atomic="true">
+        <h3 id="route-path">Mac → café router</h3>
+        <p id="route-result">The Wi-Fi default route wins for 192.168.1.50. This path cannot reach your home LAN in this example.</p>
+      </div>
+    </form>
+  </section>
+
+  <section class="lab" aria-labelledby="inspect-title">
+    <h2 id="inspect-title">Inspect your Mac's route</h2>
+    <p>This read-only command asks macOS which route it would use for the example address. Look at <code>interface</code> and, if present, <code>gateway</code>. It displays a route decision without attempting a connection.</p>
+    <pre><code>route -n get 192.168.1.50</code></pre>
+    <p>Bring any unfamiliar output back to our chat and we can walk through it together.</p>
+  </section>
+
+  <nav class="actions" aria-label="Related material">
+    <a class="button" href="0001-one-packet-two-journeys.html">How VPN encapsulation works</a>
+    <a class="button" href="../reference/networking-vpn-glossary.html#routing">Routing glossary</a>
+  </nav>
+</main>
+<script>
+  const exercise = document.querySelector('#route-exercise');
+  const path = document.querySelector('#route-path');
+  const result = document.querySelector('#route-result');
+
+  exercise.addEventListener('change', () => {
+    const choices = new FormData(exercise);
+    const destination = choices.get('destination');
+    const route = choices.get('route');
+    const usesTunnel = route === 'home' || (route === 'host' && destination === '192.168.1.50');
+
+    if (usesTunnel) {
+      const prefix = route === 'home' ? '192.168.1.0/24' : '192.168.1.50/32';
+      path.textContent = `Mac → Tailscale tunnel → Linux VM → ${destination}`;
+      result.textContent = `${prefix} matches ${destination}. The VM forwards the packet on the home LAN.`;
+      return;
+    }
+
+    path.textContent = 'Mac → café router';
+    result.textContent = `The Wi-Fi default route wins for ${destination}. This path cannot reach your home LAN in this example.`;
+  });
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { access, readFile } from "node:fs/promises";
+import { access, readFile, readdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { lessons, stages, practiceCourse, practiceSessions, practiceStudios } from "../assets/curriculum.mjs";
@@ -42,6 +42,14 @@ const hub = await readFile(resolve(root, "index.html"), "utf8");
 if (!hub.includes('href="courses/agentic-engineering-practice.html"')) errors.push("Learning hub missing practice route");
 for (const phrase of ["Applied AI Engineering", "VPN &amp; Network Engineering", "tracks/vpn-engineering/index.html"]) {
   if (!hub.includes(phrase)) errors.push(`Learning hub missing track contract: ${phrase}`);
+}
+
+const observabilityTrack = "tracks/ai-observability-and-evals";
+if (!hub.includes('href="' + observabilityTrack + '/index.html"')) errors.push("Learning hub missing observability course");
+const observabilityLessons = await readdir(resolve(root, observabilityTrack, "lessons"));
+for (const name of ["index.html", "reference.html", ...observabilityLessons.map(file => "lessons/" + file)]) {
+  const path = resolve(root, observabilityTrack, name);
+  await checkLinks(path, await readFile(path, "utf8"));
 }
 
 const vpnLesson = await readFile(resolve(root, "tracks/vpn-engineering/lessons/0001-one-packet-two-journeys.html"), "utf8");

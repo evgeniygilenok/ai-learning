@@ -1,0 +1,27 @@
+@import url("../../assets/ocean.css");
+
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.05rem/1.65 Inter, system-ui, sans-serif; }
+main { max-width: 54rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 2.8rem) 4rem; }
+a, summary { color: #b6e0de; }
+a:hover, summary:hover { color: white; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .95rem; }
+header { padding: 2rem 0 1.4rem; border-bottom: 1px solid #537182; }
+h1, h2, h3 { color: #e6f0f2; line-height: 1.16; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.9rem); letter-spacing: -.045em; margin: .3rem 0 1rem; }
+h2 { margin: 2rem 0 .65rem; }
+p { margin: .55rem 0 1rem; }
+.meta, small { color: #a8c5cf; }
+ol, ul { padding-left: 1.5rem; }
+li { margin: .5rem 0; }
+pre, details { padding: 1rem; border: 1px solid #527081; border-radius: .35rem; }
+pre { overflow-x: auto; font-size: .88rem; line-height: 1.5; }
+summary { cursor: pointer; font-weight: 650; }
+details p:last-child { margin-bottom: 0; }
+table { width: 100%; border-collapse: collapse; font-size: .96rem; }
+th, td { text-align: left; padding: .55rem; border-bottom: 1px solid #4b6879; }
+.route li { padding: .65rem .4rem; border-bottom: 1px solid #456274; }
+.route small { display: block; }
+footer { margin-top: 2rem; border-top: 1px solid #537182; padding-top: 1rem; }
+@media print { body, h1, h2, h3, .meta, small, summary { color: #17272d; } nav, footer { display: none; } }

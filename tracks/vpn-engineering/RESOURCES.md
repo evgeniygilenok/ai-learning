@@ -42,6 +42,13 @@
 - [Proxmox VE Administration Guide](https://pve.proxmox.com/pve-docs/pve-admin-guide.pdf)
   Official reference for Linux bridges, VLANs, VM networking, routing, and firewall layers. Use for: placing the production VPN gateway in a dedicated VM.
 
+### Tailscale
+
+- [Tailscale quickstart](https://tailscale.com/docs/how-to/quickstart). Join two devices to a tailnet and make a first connection.
+- [Control and data planes](https://tailscale.com/docs/concepts/control-data-planes) and [connection types](https://tailscale.com/docs/reference/connection-types). Trace how devices discover each other and how encrypted packets travel over a direct connection or a relay.
+- [Route injection](https://tailscale.com/docs/reference/route-injection) and [exit nodes](https://tailscale.com/docs/features/exit-nodes). Trace traffic to a home subnet or through a remote internet gateway.
+- [Grants](https://tailscale.com/docs/features/access-control/grants). Specify which sources may connect to a destination and on which ports.
+
 ## Wisdom (Communities)
 
 - [WireGuard IRC and mailing list](https://www.wireguard.com/)

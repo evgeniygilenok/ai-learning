@@ -1,0 +1,10 @@
+[
+  {"id":"A1", "input":"What do I bring for pickup?", "expectedPolicy":"pickup-v2"},
+  {"id":"A2", "input":"How do I start a return?", "expectedPolicy":"return-v3"},
+  {"id":"A3", "input":"Where is my receipt?", "expectedPolicy":"receipt-v1"},
+  {"id":"A4", "input":"What do I need for collection?", "expectedPolicy":"pickup-v2"},
+  {"id":"A5", "input":"How do I send back my order?", "expectedPolicy":"return-v3"},
+  {"id":"E1", "input":"Can you change the address?", "expectedPolicy":null},
+  {"id":"E2", "input":"Can I use the parcel locker?", "expectedPolicy":null},
+  {"id":"E3", "input":"Can you replace a damaged item?", "expectedPolicy":null}
+]

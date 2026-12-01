@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident field guide | Engineering Learning Lab</title><link rel="stylesheet" href="course.css"></head>
+<body><main>
+<nav><a href="index.html">AI observability and evals</a></nav><header><h1>Incident field guide</h1>
+<p>Use this sheet when a release changes the assistant's behavior.</p></header>
+<h2>Choose the evidence</h2>
+<table><thead><tr><th>Question</th><th>Evidence to inspect</th></tr></thead><tbody>
+<tr><td>Why was this request slow?</td><td>Root duration, child boundaries, retries, and gaps between attempts.</td></tr>
+<tr><td>How often did users wait?</td><td>Slow requests divided by all eligible requests in the same window.</td></tr>
+<tr><td>Did retrieval supply the right evidence?</td><td>Returned document IDs and revisions compared with current approved evidence for that case.</td></tr>
+<tr><td>Did the answer use that evidence faithfully?</td><td>Human labels for individual claims. Check model-judge false passes against those labels.</td></tr>
+<tr><td>Did the change improve behavior?</td><td>Matched case outcomes, newly failing IDs, and counts by task or risk group.</td></tr></tbody></table>
+<h2>Replay commands</h2><pre><code>cd tracks/ai-observability-and-evals/lab
+node --experimental-strip-types replay.ts trace candidate E2
+node --experimental-strip-types replay.ts compare</code></pre>
+<h2>Release note template</h2><ol><li>Record the candidate revision, dataset version, grader version, and baseline.</li><li>Name the first bad span, the relevant policy, and the affected case IDs.</li><li>Record each threshold with its measured value. Include both counts for every rate.</li><li>State the decision, the owner, the next observation, and what triggers rollback.</li></ol>
+<h2 id="sources">Read further</h2><p><a href="https://opentelemetry.io/docs/concepts/signals/traces/">OpenTelemetry guide to traces</a> · <a href="https://opentelemetry.io/docs/security/handling-sensitive-data/">OpenTelemetry guide to sensitive data</a> · <a href="https://opentelemetry.io/docs/concepts/sampling/">OpenTelemetry guide to sampling</a>.</p><p><a href="https://docs.langchain.com/langsmith/evaluation-concepts">LangSmith evaluation concepts</a> · <a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">OpenAI evaluation best practices</a> · <a href="https://sre.google/workbook/alerting-on-slos/">Google SRE workbook on alerting</a>.</p>
+<p>For a collector-backed exercise in this workspace, continue with <a href="../../lessons/0052-hosted-observability-and-evals.html">Hosted observability and evals</a>.</p>
+</main></body></html>

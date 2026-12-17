@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the cost of a bad loop | Engineering Learning Lab</title><link rel="stylesheet" href="../course.css"></head>
+<body><main><nav><a href="../index.html">AI software factories</a><a href="../reference.html">Field guide</a></nav>
+<header><p class="meta">Lesson 1 of 8 · 25 minutes</p><h1>Find the cost of a bad loop</h1><p>Measure the work that reaches a human.</p></header>
+
+<p>At 09:00 a shop receives order 7. The handler creates a receipt. The sender misses the acknowledgement and delivers the same order again. Support sees two receipts. A coding agent offers a one-line fix. What would convince you to accept it?</p>
+<h2>Replay the incident</h2>
+<p>Run these commands from the repository root. Keep this terminal in the lab directory for the rest of the course.</p>
+<pre>cd tracks/ai-software-factories/lab
+node --experimental-strip-types factory.ts</pre>
+<p>Expect exit code 1. Read the first attempt. The numbers in brackets are positions in the input. Keeping [0,1] means both deliveries created receipts. The sender increments the delivery number on retry, so using that number as the key admits both.</p>
+<p>Now read the second attempt. The agent chose the order ID. The retry passes. Another shop can also have an order 7. Find the line where the second shop loses a receipt. Save both lines in your incident notes.</p>
+<h2>Budget the review queue</h2>
+<p>Suppose 12 reports arrive daily. Each proposed fix takes eight minutes to review. Half require a second eight-minute review. The team has 120 minutes. Compute daily demand. Repeat if a local check catches four of the six bad fixes and the agent repairs all four before review.</p>
+<p>A software factory connects a trigger to a repeatable development process. Here the report starts a repair job. The agent proposes a change, a program tests it, and a reviewer decides what happens next. Automating intake changes the arrival rate. It does nothing by itself to reduce review time.</p>
+
+<h2>Check your reasoning</h2><p>Can the team keep up in either case?</p><details><summary>Compare your answer</summary><p>The first loop needs 144 minutes per day. The second needs 112. That leaves eight minutes for surprises. Count investigations of stopped jobs too. A team can hide a backlog by counting only successful runs.</p></details>
+<footer><nav><a href="../index.html">Back</a><a href="02-contract.html">Give the agent a precise job →</a></nav></footer>
+</main></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory review guide | Engineering Learning Lab</title><link rel="stylesheet" href="course.css"></head>
+<body><main><nav><a href="../../index.html">All learning tracks</a><a href="index.html">Course overview</a></nav>
+<header><p class="meta">AI software factories · Field guide</p><h1>Should this job run unattended?</h1><p>Use one row per decision in a design review. Record the evidence and the person who can stop the job.</p></header>
+<table><thead><tr><th>Question</th><th>Evidence to inspect</th></tr></thead><tbody>
+<tr><td>What starts the job?</td><td>Replay a duplicate trigger and inspect the durable job key.</td></tr>
+<tr><td>What can the agent change?</td><td>Try a forbidden field. Confirm rejection before any write.</td></tr>
+<tr><td>Who defines success?</td><td>Run a known bad candidate against checks outside the editable workspace.</td></tr>
+<tr><td>When does it stop?</td><td>Exhaust attempts, time or cost. Inspect the handoff.</td></tr>
+<tr><td>Can it resume?</td><td>Crash after publication. Reconcile the destination before retrying.</td></tr>
+<tr><td>Is it worth running?</td><td>Divide total spend and review minutes by verified repairs. Count escapes and unresolved jobs separately.</td></tr>
+<tr><td>Who can release?</td><td>Check that approval names the tested revision. Revoke it after any change.</td></tr></tbody></table>
+<h2>Terms in the lab</h2>
+<p>A <strong>harness</strong> controls what the agent sees and can do during a run. An <strong>oracle</strong> determines the expected result independently. A <strong>holdout</strong> is a case withheld during development. An <strong>escape</strong> is a defect that passed the designated checks. An <strong>idempotent</strong> operation has the same intended effect when repeated.</p>
+<h2>Engineering accounts</h2>
+<p>The trust pyramid exercise adapts the supplied summary of Lauren Tan's conversation with Matt Palmer. The webhook incident, timings and scores are teaching examples.</p>
+<ul><li><a href="https://openai.com/index/harness-engineering/">OpenAI on harness engineering</a> describes repository navigation and architecture checks. Pick one review comment you could enforce mechanically.</li>
+<li><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents">Anthropic on long-running agents</a> describes progress records and fresh sessions. Compare them with your crash handoff.</li>
+<li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic on agent evals</a> distinguishes grading an outcome from inspecting a trace. Identify which one proves that a receipt exists.</li>
+<li><a href="https://factory.strongdm.ai/">StrongDM's software factory</a> describes development driven by scenarios without routine human review. Which missing scenario would make that risky here?</li></ul>
+</main></body></html>

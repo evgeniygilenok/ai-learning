@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build the agent harness | Engineering Learning Lab</title><link rel="stylesheet" href="../course.css"></head>
+<body><main><nav><a href="../index.html">AI software factories</a><a href="../reference.html">Field guide</a></nav>
+<header><p class="meta">Lesson 3 of 8 · 45 minutes</p><h1>Build the agent harness</h1><p>Connect a proposal to a bounded verification loop.</p></header>
+
+<p>The model chooses a key. The harness is the program around that choice. It prepares the task, accepts a limited response, runs checks and decides whether another attempt is worth the cost. A factory adds intake, scheduling and a destination for the result.</p>
+<h2>Trace one proposal</h2>
+<pre>printf '%s\n' '["id"]' &gt; proposal.json
+node --experimental-strip-types factory.ts proposal.json</pre>
+<p>Open <a href="../lab/factory.ts">factory.ts</a>. Follow <code>parse</code>, <code>verify</code> and <code>run</code>. The CLI reads one proposal per file. Without a file it replays two scripted attempts. No model runs in either mode. An invalid shape ends the run immediately. A valid but wrong key gets a counterexample.</p>
+<h2>Try an agent</h2>
+<p>Give a coding agent only your synthetic contract in a fresh chat with no tools. Copy its JSON into proposal.json as plain text. Run the command again. If a check fails, give it the first failing case and allow one correction. Stop after two total attempts. Offline, play the agent yourself. Record which method you used.</p>
+<p>Replace the file contents with <code>{"merge":true}</code>. Predict the decision before running it. The adapter accepts data only. It never executes a generated command.</p>
+<h2>Make retries automatic</h2>
+<p>In a copy of the runner, replace the precomputed list with an async function <code>propose(task, failure)</code>. Start with a fake that returns ["id"] and then a corrected key. Call it inside a two-iteration loop. Parse each response, return on rejection or success, and pass one failing example into the next call. Count calls. Test a first-pass success and a repeated failure.</p>
+
+<h2>Check your reasoning</h2><p>Why avoid generating two answers in advance?</p><details><summary>Compare your answer</summary><p>A successful first pass needs one call. The second call can use the first counterexample. In a live adapter also cap elapsed time and spend across both calls. A retry after a timeout consumes that same budget.</p></details>
+<h2>Harness engineering workshops</h2><p><a href="h1-control.html">Replay five outcomes in the reference controller</a>. Continue through four workshops or skip to lesson 4.</p>
+<footer><nav><a href="02-contract.html">Back</a><a href="04-trust.html">Move a repeated review comment into code →</a></nav></footer>
+</main></body></html>

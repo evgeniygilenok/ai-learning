@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move a repeated review comment into code | Engineering Learning Lab</title><link rel="stylesheet" href="../course.css"></head>
+<body><main><nav><a href="../index.html">AI software factories</a><a href="../reference.html">Field guide</a></nav>
+<header><p class="meta">Lesson 4 of 8 · 35 minutes</p><h1>Move a repeated review comment into code</h1><p>Apply Lauren Tan’s trust pyramid to a real mistake.</p></header>
+
+<p>A reviewer keeps typing <q>Remember to include the tenant.</q> Where should that knowledge live? This exercise adapts the Potato Pyramid in your Lauren Tan stream notes. Rank each control by what it can guarantee for this particular defect.</p>
+<table><thead><tr><th>Control</th><th>What happens if the agent forgets?</th></tr></thead><tbody>
+<tr><td>Prompt or skill</td><td>The agent can still return ["id"].</td></tr>
+<tr><td>Human review</td><td>A reviewer must recognize the missing scope on every change.</td></tr>
+<tr><td>Regression test</td><td>The shared-ID example fails whenever the check runs.</td></tr>
+<tr><td>Restricted API</td><td>The receipt store includes the tenant before it accepts an order ID.</td></tr></tbody></table>
+<h2>Change what callers can express</h2>
+<pre>function receiptsFor(tenant: string) {
+  return (id: string) =&gt; JSON.stringify([tenant, id])
+}</pre>
+<p>Use the function in a copy of <code>accepted</code>. Remove the caller's ability to select identity fields. Test two shops and a retry. Then try swapping the two strings. TypeScript accepts that swap. Sketch a named object argument or distinct validated ID types. Explain which mistake each prevents.</p>
+<p>Once the policy is fixed, retire the agent for this decision. A platform team can expose a single receipt operation and restrict direct writes. Keep the original lab for later exercises. For production, enforce the rule in the shared write path. Protect the check configuration separately from candidate edits.</p>
+<h2>Trim the guide</h2>
+<p>Replace the repeated warning with the location of the receipt API and the command for reproducing failures. A local test uses compute. Passing its output back to a model uses tokens. Limit feedback to the first useful counterexample.</p>
+
+<h2>Check your reasoning</h2><p>What still needs a reviewer?</p><details><summary>Compare your answer</summary><p>Someone must decide whether provider IDs can be reused after account migration. A stronger type cannot settle that product question. A passing test also says little if the candidate can disable it.</p></details>
+<footer><nav><a href="03-harness.html">Back</a><a href="05-properties.html">Find a counterexample the author missed →</a></nav></footer>
+</main></body></html>

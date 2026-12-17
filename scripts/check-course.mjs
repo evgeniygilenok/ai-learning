@@ -44,12 +44,13 @@ for (const phrase of ["Applied AI Engineering", "VPN &amp; Network Engineering",
   if (!hub.includes(phrase)) errors.push(`Learning hub missing track contract: ${phrase}`);
 }
 
-const observabilityTrack = "tracks/ai-observability-and-evals";
-if (!hub.includes('href="' + observabilityTrack + '/index.html"')) errors.push("Learning hub missing observability course");
-const observabilityLessons = await readdir(resolve(root, observabilityTrack, "lessons"));
-for (const name of ["index.html", "reference.html", ...observabilityLessons.map(file => "lessons/" + file)]) {
-  const path = resolve(root, observabilityTrack, name);
-  await checkLinks(path, await readFile(path, "utf8"));
+for (const track of ["tracks/ai-observability-and-evals", "tracks/ai-software-factories"]) {
+  if (!hub.includes('href="' + track + '/index.html"')) errors.push("Learning hub missing " + track);
+  const files = await readdir(resolve(root, track, "lessons"));
+  for (const name of ["index.html", "reference.html", ...files.map(file => "lessons/" + file)]) {
+    const path = resolve(root, track, name);
+    await checkLinks(path, await readFile(path, "utf8"));
+  }
 }
 
 const vpnLesson = await readFile(resolve(root, "tracks/vpn-engineering/lessons/0001-one-packet-two-journeys.html"), "utf8");

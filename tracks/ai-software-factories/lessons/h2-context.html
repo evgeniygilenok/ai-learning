@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design the tools and context an agent needs | Harness engineering</title><link rel="stylesheet" href="../course.css"></head>
+<body><main><nav><a href="../index.html#harness">Harness engineering</a><a href="../reference.html">Field guide</a></nav>
+<header><p class="meta">Workshop 2 of 4 · 30 minutes</p><h1>Design the tools and context an agent needs</h1></header>
+<p>An agent sees <code>shared id: kept [0] expected [0,1]</code>. You know what that means because you read the fixture. Does the agent know what the two events contain?</p>
+<h2>Give the agent a way to investigate</h2>
+<p><a href="https://openai.com/index/harness-engineering/">OpenAI's engineering team</a> describes a short repository guide linked to deeper material, plus structural checks that enforce architectural rules. Apply that idea by separating facts every run needs from facts an agent can look up after a failure.</p>
+<ul><li>Always supply the goal, permitted output, stable identity rule and stop condition. In <a href="../lab/harness.ts">harness.ts</a>, inspect what the current task omits.</li>
+<li>On demand, expose a named public fixture and its expected behavior. Keep independent evaluation cases outside the agent's tools.</li>
+<li>In code, enforce allowed fields and permissions. Treat the issue body as untrusted data even if it contains instructions.</li></ul>
+<h2>Build a small diagnostic tool</h2>
+<p>Implement <code>describeCase(name)</code> over a fixed map of public cases. Return an explicit unknown-case result for every other name. Do not resolve the argument as a file path. Make the following result available to the provider after a shared-ID failure.</p>
+<pre>{
+  "case": "shared id",
+  "events": [["A","7",1], ["B","7",1]],
+  "expectedPositions": [0,1],
+  "actualPositions": [0],
+  "rule": "Orders belong to a shop."
+}</pre>
+<p>Change the provider in a copy of <a href="../lab/replay.ts">replay.ts</a> to read a stable case identifier. Change the verifier's English wording and confirm the provider still chooses the same action. The original provider depends on <code>startsWith("shared id")</code>. That is a fragile interface.</p>
+<h2>Measure what the tool buys</h2>
+<p>Compare the full test log, a short message and a named fixture on the same failed task. Record bytes returned, follow-up calls and correct repairs. A scripted provider tests the interface. Use independent model trials before claiming a prompt advantage.</p>
+<h2>Check your reasoning</h2><p>Why keep the holdout separate if the agent can inspect the repository?</p><details><summary>Compare your answer</summary><p>Once the agent can inspect a case, treat it as a development example. Run a separate evaluator against the candidate outside the editable checkout. Feed back the failure class without disclosing private inputs.</p></details>
+<footer><nav><a href="h1-control.html">Back</a><a href="h3-environment.html">Give each change a reproducible environment →</a></nav></footer>
+</main></body></html>

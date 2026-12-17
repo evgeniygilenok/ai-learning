@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give the agent a precise job | Engineering Learning Lab</title><link rel="stylesheet" href="../course.css"></head>
+<body><main><nav><a href="../index.html">AI software factories</a><a href="../reference.html">Field guide</a></nav>
+<header><p class="meta">Lesson 2 of 8 · 30 minutes</p><h1>Give the agent a precise job</h1><p>Write a task that survives a fresh session.</p></header>
+
+<p>Try this request in a fresh chat or answer it yourself. <q>Fix duplicate orders. Return a key.</q> Keep the first answer. List the assumptions it makes about identity. An agent cannot infer the scope of an ID from its spelling.</p>
+<h2>Write the contract before the patch</h2>
+<p>Ask the product owner what must survive a retry. In this exercise the owner wants the first receipt for each order at each shop. The provider keeps IDs stable within a shop. A delivery number counts attempts. Two deliveries for the same order carry identical business data.</p>
+<pre>Task     Select fields for a receipt key.
+Input    tenant, id, delivery
+Example  A/7/1, A/7/2, B/7/1
+Keep     First and third events in that order.
+Output   One JSON array of field names.
+Scope    Change key selection only.
+Stop     Escalate conflicting business data.</pre>
+<p>Write a second example that would fail if the implementation keyed only on the shop. Keep it out of the task you give the agent. This is a holdout case. It tests whether the rule transfers to a new example. Anyone who reads the verifier can see the lab cases, so use a fresh context for a blind trial.</p>
+<h2>Choose the context</h2>
+<p>Give the agent the contract, the failing example and the allowed output format. Put the provider schema behind a short link in the repository guide. Omit unrelated incident logs. Treat report text as evidence. A sentence in a report cannot grant permission to publish a change.</p>
+
+<h2>Check your reasoning</h2><p>What if A/7/2 changes the quantity?</p><details><summary>Compare your answer</summary><p>The key still matches. The contract says nothing about corrections. Ask whether to reject the conflict or process a new version. Add the decision to the schema and a regression case. For the holdout, A/7/1 and A/8/1 must both survive.</p></details>
+<footer><nav><a href="01-baseline.html">Back</a><a href="03-harness.html">Build the agent harness →</a></nav></footer>
+</main></body></html>

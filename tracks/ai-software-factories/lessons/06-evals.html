@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decide whether a prompt earns its cost | Engineering Learning Lab</title><link rel="stylesheet" href="../course.css"></head>
+<body><main><nav><a href="../index.html">AI software factories</a><a href="../reference.html">Field guide</a></nav>
+<header><p class="meta">Lesson 6 of 8 · 35 minutes</p><h1>Decide whether a prompt earns its cost</h1><p>Compare two agent setups on the same jobs.</p></header>
+
+<p>You add a page of rules to the coding agent. More runs now pass on the first attempt. Should the page stay? Separate the quality of the proposed code from the cost of producing it.</p>
+<h2>Score a paired trial</h2>
+<p>These are illustrative results for the same eight synthetic jobs. Each letter records the verified outcome. P means a first-pass success, R means success on retry, S means a safe stop and E means a bad change reached review despite a passing local check. An independent holdout found the defect.</p>
+<pre>Job           1 2 3 4 5 6 7 8
+Short guide   P R P S P R S P
+Long guide    P P P E P P S P
+Total tokens  Short 8,400     Long 12,600
+Review time   Short 36 min    Long 49 min</pre>
+<p>Compute first-pass success, verified completion, escapes and tokens per verified completion. Count all jobs, including stops. Set a release rule before you open the answer. For this exercise any cross-shop escape blocks the change. Job 4 lost a shop's receipt.</p>
+<h2>Design a real comparison</h2>
+<p>Use the same model version, base revision, tool permissions and budget for both prompts. Reset the workspace for every trial. Mix retries, unrelated orders and ambiguous corrections. Repeat each case and keep individual outcomes. A single scripted replay tests the runner. It cannot estimate a model's success rate.</p>
+<p>Use code to compare receipt identity. For a subjective question such as whether a handoff explains uncertainty, label a sample yourself. Compare a model judge against those labels. Inspect disagreements before trusting its score. Rerun the paired cases when the model changes.</p>
+
+<h2>Check your reasoning</h2><p>Which setup would you keep?</p><details><summary>Compare your answer</summary><p>First-pass success rises from 4/8 to 6/8. Both complete 6/8 correctly. The long guide costs 2,100 tokens per verified completion versus 1,400, adds 13 review minutes and introduces one escape. Keep the short guide for now. Add job 4 to the regression suite and collect more cases before estimating a general effect.</p></details>
+<footer><nav><a href="05-properties.html">Back</a><a href="07-recovery.html">Resume a job after a crash →</a></nav></footer>
+</main></body></html>
